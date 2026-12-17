@@ -1,14 +1,14 @@
 ---
 app: helpdesk
 title: Support Tickets & Helpdesk
-version: '0.1.0'
+version: '0.1.1'
 summary: Triage customer support tickets, track SLA status transitions, inspect inbox threads, and record internal case notes — Powered by FavCRM.
 needs:
   connections: []
   requires:
     contracts: {app-screens: [1], screen-records: [1], screen-startup: [1]}
 listing:
-  tagline: Triage support tickets, escalate inbox threads, and log internal case notes — Powered by FavCRM
+  tagline: Triage support tickets, escalate inbox threads, and log case notes — FavCRM
   category: customers
   tags: [helpdesk, support-tickets, sla, inbox, favcrm]
   icon: assets/helpdesk.svg
@@ -22,10 +22,13 @@ listing:
     - Attach pinned internal case notes on tickets without sending unintended external replies
   screenshots:
     - file: assets/screenshot-tickets.svg
-      caption: Support ticket triage queue with live status KPIs, priority badges, and internal notes
+      caption: Support ticket queue with live KPIs, priorities, and notes
     - file: assets/screenshot-conversations.svg
-      caption: Inbox conversation inspector with message history and one-click ticket escalation
+      caption: Inbox thread inspector with one-click ticket escalation
   changes:
+    - version: '0.1.1'
+      notes:
+        - Trimmed manifest tagline and screenshot captions for Admin Catalogue
     - version: '0.1.0'
       notes:
         - Initial Powered by FavCRM release with Tickets, Inbox Threads, and Contacts views
