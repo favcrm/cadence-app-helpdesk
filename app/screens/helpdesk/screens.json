@@ -1,0 +1,162 @@
+{
+  "contract": "app-screens/v2",
+  "app": "helpdesk",
+  "entry": "client.js",
+  "startup": [
+    "runtime.js",
+    "client.js"
+  ],
+  "assets": [
+    {
+      "name": "runtime.js",
+      "media_type": "text/javascript",
+      "size": 191026,
+      "sha256": "sha256:1593f2a6355a206ec2c5e5d6effaae539c5cdd7a203c86e2f976197643793436"
+    },
+    {
+      "name": "client.js",
+      "media_type": "text/javascript",
+      "size": 118644,
+      "sha256": "sha256:8ac24492d020602deaef1301b1ef3a5b84ec53d76408374e6e7f58b2989198a2"
+    },
+    {
+      "name": "helpdesk.css",
+      "media_type": "text/css",
+      "size": 27715,
+      "sha256": "sha256:89c2db150e172b9b142015441d70c696e6cbecd3bdd005e2fa91ea0b92a2ac64"
+    }
+  ],
+  "provenance": {
+    "source_digest": "sha256:4e80771a302d1609d2e47e107e643eddb4baefe31b7842cf534df55f204e5427",
+    "sdk_digest": "sha256:fd65c974511e63b3996e9fa7e438fb4e39df5f508d11636116ef150fcc123e35",
+    "toolchain_digest": "sha256:e21cfc8222db408abe6ba5a482520639d9cf4b96481c19aff4b4246af8a65e42"
+  },
+  "host_contract": "screen-records.v1",
+  "may": [
+    "records.call"
+  ],
+  "tools": {},
+  "operations": [
+    "mcp.connections.list",
+    "mcp.connect",
+    "mcp.call",
+    "mcp.write",
+    "screen.route.patch"
+  ],
+  "navigation": {
+    "section_query": "helpdesk",
+    "default_section": "tickets",
+    "sections": [
+      {
+        "id": "tickets",
+        "label": "Tickets",
+        "i18n": {
+          "zh-TW": {
+            "label": "客服工單"
+          }
+        }
+      },
+      {
+        "id": "conversations",
+        "label": "Inbox Threads",
+        "i18n": {
+          "zh-TW": {
+            "label": "客訴對話"
+          }
+        }
+      },
+      {
+        "id": "customers",
+        "label": "Contacts",
+        "i18n": {
+          "zh-TW": {
+            "label": "聯絡人"
+          }
+        }
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "tickets",
+      "label": {
+        "en": "Support tickets queue",
+        "zh-TW": "客服工單佇列"
+      },
+      "section": "tickets",
+      "params": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "id": "ticket",
+      "label": {
+        "en": "Ticket by id",
+        "zh-TW": "指定工單"
+      },
+      "section": "tickets",
+      "params": {
+        "id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "conversations",
+      "label": {
+        "en": "Inbox threads",
+        "zh-TW": "收件匣對話"
+      },
+      "section": "conversations",
+      "params": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "id": "conversation",
+      "label": {
+        "en": "Conversation by id",
+        "zh-TW": "指定對話"
+      },
+      "section": "conversations",
+      "params": {
+        "id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "customers",
+      "label": {
+        "en": "Support contacts",
+        "zh-TW": "客戶聯絡人"
+      },
+      "section": "customers",
+      "params": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "id": "customer",
+      "label": {
+        "en": "Contact by id",
+        "zh-TW": "指定聯絡人"
+      },
+      "section": "customers",
+      "params": {
+        "id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "contract": "app-chat/v1",
+  "app": "helpdesk",
+  "contexts": [
+    {
+      "id": "tickets",
+      "label": "Tickets",
+      "prompts": [
+        "Summarize open and high-priority support tickets from the queue stats and flag any needing urgent follow-up",
+        "Draft a structured support ticket from an issue description with appropriate priority and category"
+      ],
+      "record": {
+        "label": "Ticket",
+        "prompts": [
+          "Review this ticket's details and internal case notes, then suggest the next status transition and troubleshooting step",
+          "Draft a concise pinned internal handoff note for engineering or operations review"
+        ]
+      }
+    },
+    {
+      "id": "conversations",
+      "label": "Inbox Threads",
+      "prompts": [
+        "Highlight unread or unresolved inbox conversations across WhatsApp, email, and SMS that should be escalated to tickets",
+        "Group recent customer threads by recurring issue category (billing, account, bug)"
+      ],
+      "record": {
+        "label": "Conversation",
+        "prompts": [
+          "Summarize the recent messages in this thread and draft a ticket payload (`subject`, `priority`, `category`, `description`) to escalate it",
+          "List any missing customer verification details needed before resolving this conversation"
+        ]
+      }
+    },
+    {
+      "id": "customers",
+      "label": "Contacts",
+      "prompts": [
+        "Look up a customer contact and list any open tickets associated with their account",
+        "Audit contact records for missing email or phone channels ahead of ticket follow-up"
+      ],
+      "record": {
+        "label": "Contact",
+        "prompts": [
+          "Create a follow-up support ticket pre-linked to this customer contact",
+          "Summarize recent ticket activity for this contact's account"
+        ]
+      }
+    }
+  ],
+  "presentation": {
+    "showContext": true
+  }
+}
